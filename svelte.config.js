@@ -8,7 +8,7 @@ const config = {
     adapter: adapter({
       runtime: 'nodejs20.x', // explicitly set Node 20
       split: true,
-      regions: ['iad1'],
+      regions: ['bom1'],
       envPrefixes: ['PUBLIC_']
     }),
     prerender: {

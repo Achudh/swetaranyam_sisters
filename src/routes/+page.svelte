@@ -4,26 +4,46 @@
 	import { ChevronLeft, ChevronRight } from "lucide-svelte";
 
 	const heroImages = [
-		"/images/AKF_0036.jpg",
-		"/images/AKF_0038.jpg",
-		"/images/AKF_0013.jpg",
-		"/images/AKF_0041.jpg",
-		"/images/AKF_0015.jpg",
+		"/images/AKF_0036.webp",
+		"/images/AKF_0038.webp",
+		"/images/AKF_0013.webp",
+		"/images/AKF_0041.webp",
+		"/images/AKF_0015.webp",
 	];
 
 	let current = 0;
-	let interval: any;
+	let loadedSlides: boolean[] = heroImages.map((_, i) => i === 0);
+	let loadVideo = false;
+	let interval: ReturnType<typeof setInterval>;
+
+	function preloadSlide(idx: number) {
+		const target = (idx + heroImages.length) % heroImages.length;
+		if (!loadedSlides[target]) {
+			loadedSlides[target] = true;
+			loadedSlides = loadedSlides;
+		}
+	}
 
 	function next() {
-		current = (current + 1) % heroImages.length;
+		const target = (current + 1) % heroImages.length;
+		preloadSlide(target);
+		current = target;
+		preloadSlide(target + 1);
 	}
 	function prev() {
-		current = (current - 1 + heroImages.length) % heroImages.length;
+		const target = (current - 1 + heroImages.length) % heroImages.length;
+		preloadSlide(target);
+		current = target;
+		preloadSlide(target - 1);
 	}
 
 	onMount(() => {
+		const preloadTimer = setTimeout(() => preloadSlide(1), 1500);
 		interval = setInterval(next, 4000);
-		return () => clearInterval(interval);
+		return () => {
+			clearTimeout(preloadTimer);
+			clearInterval(interval);
+		};
 	});
 
 	onMount(() => {
@@ -107,12 +127,20 @@
 	<!-- Background Carousel -->
 	<div class="absolute inset-0">
 		{#each heroImages as image, index}
-			<div
-				class="absolute inset-0 transition-opacity duration-1000 ease-in-out"
-				class:opacity-100={current === index}
-				class:opacity-0={current !== index}
-				style="background-image: url('{image}'); background-position: center 15%; background-size: cover;"
-			></div>
+			{#if loadedSlides[index]}
+				<img
+					src={image}
+					alt=""
+					aria-hidden="true"
+					class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out"
+					class:opacity-100={current === index}
+					class:opacity-0={current !== index}
+					style="object-position: center 15%;"
+					fetchpriority={index === 0 ? "high" : "low"}
+					loading={index === 0 ? "eager" : "lazy"}
+					decoding="async"
+				/>
+			{/if}
 		{/each}
 	</div>
 	<div
@@ -169,9 +197,10 @@
 				<a
 					href="https://patreon.com/SwetaranyamSisters?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink"
 					target="_blank"
+					rel="noopener noreferrer"
 					class="inline-flex items-center gap-2 rounded-full bg-gold-600 text-maroon-900 px-6 py-3 font-semibold hover:bg-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-300 transition-colors"
 				>
-					Listen on Pateron
+					Listen on Patreon
 				</a>
 				<a
 					href="/teaching"
@@ -198,8 +227,12 @@
 					class="aspect-[16/9] bg-maroon-700/50 grid place-items-center"
 				>
 					<img
-						src="/images/AKF_0006-Enhanced-NR.jpg"
+						src="/images/AKF_0006-Enhanced-NR.webp"
 						alt="Upcoming performances"
+						width="800"
+						height="799"
+						loading="lazy"
+						decoding="async"
 						class="h-80 w-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
 					/>
 				</div>
@@ -222,8 +255,12 @@
 					class="aspect-[16/9] bg-maroon-700/50 grid place-items-center"
 				>
 					<img
-						src="/images/AKF_0041 copy.jpg"
+						src="/images/AKF_0041-copy.webp"
 						alt="Research"
+						width="800"
+						height="623"
+						loading="lazy"
+						decoding="async"
 						class="h-80 w-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
 					/>
 				</div>
@@ -245,8 +282,12 @@
 					class="aspect-[16/9] bg-maroon-700/50 grid place-items-center"
 				>
 					<img
-						src="/images/AKF_0015 copy.jpg"
+						src="/images/AKF_0015-copy.webp"
 						alt="Gallery"
+						width="800"
+						height="611"
+						loading="lazy"
+						decoding="async"
 						class="h-80 w-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
 					/>
 				</div>
@@ -290,14 +331,22 @@
 			<!-- svelte-ignore a11y_img_redundant_alt -->
 			<img
 				class="rounded-xl border border-maroon-700 object-cover aspect-[4/5]"
-				src="/images/Nithya.jpg"
+				src="/images/Nithya.webp"
 				alt="Nithya"
+				width="640"
+				height="759"
+				loading="lazy"
+				decoding="async"
 			/>
 			<!-- svelte-ignore a11y_img_redundant_alt -->
 			<img
 				class="rounded-xl border border-maroon-700 object-cover aspect-[4/5]"
-				src="/images/Vidya.jpg"
+				src="/images/Vidya.webp"
 				alt="Vidya"
+				width="640"
+				height="770"
+				loading="lazy"
+				decoding="async"
 			/>
 		</div>
 	</div>
@@ -330,16 +379,41 @@
 		<div
 			class="mt-6 rounded-2xl overflow-hidden border border-maroon-700 bg-maroon-800/50"
 		>
-			<div class="aspect-video">
-				<iframe
-					class="w-full h-full"
-					src="https://www.youtube.com/embed/yCaKhNMtVoc"
-					title="Poorna Chandra Bimba | Ragamalika | Rupakam | Muthuswamy Dikshitar | Swetaranyam Sisters"
-					frameborder="0"
-					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-					referrerpolicy="strict-origin-when-cross-origin"
-					allowfullscreen
-				></iframe>
+			<div class="aspect-video relative">
+				{#if loadVideo}
+					<iframe
+						class="w-full h-full"
+						src="https://www.youtube-nocookie.com/embed/yCaKhNMtVoc?autoplay=1"
+						title="Poorna Chandra Bimba | Ragamalika | Rupakam | Muthuswamy Dikshitar | Swetaranyam Sisters"
+						frameborder="0"
+						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+						referrerpolicy="strict-origin-when-cross-origin"
+						allowfullscreen
+					></iframe>
+				{:else}
+					<button
+						type="button"
+						class="group relative w-full h-full block cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400"
+						on:click={() => (loadVideo = true)}
+						aria-label="Play Poorna Chandra Bimba performance on YouTube"
+					>
+						<img
+							src="https://i.ytimg.com/vi/yCaKhNMtVoc/sddefault.jpg"
+							alt="Poorna Chandra Bimba | Ragamalika | Rupakam | Muthuswamy Dikshitar | Swetaranyam Sisters"
+							class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+							loading="lazy"
+							decoding="async"
+						/>
+						<span class="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition-colors"></span>
+						<span class="absolute inset-0 flex items-center justify-center">
+							<span class="w-20 h-14 rounded-2xl bg-red-600 group-hover:bg-red-500 flex items-center justify-center shadow-xl transition-colors">
+								<svg class="w-8 h-8 text-white ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+									<path d="M8 5v14l11-7z" />
+								</svg>
+							</span>
+						</span>
+					</button>
+				{/if}
 			</div>
 		</div>
 	</div>
@@ -571,17 +645,3 @@
 		</form>
 	</div>
 </section>
-
-<style>
-	.transition-colors {
-		transition: all 0.2s ease-in-out;
-	}
-
-	.transition-all {
-		transition: all 0.3s ease-in-out;
-	}
-
-	.transition-opacity {
-		transition: opacity 0.3s ease-in-out;
-	}
-</style>

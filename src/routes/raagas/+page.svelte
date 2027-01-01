@@ -30,8 +30,9 @@
 		</div>
 		<video 
 			src="/videos/temple manu.mp4" 
-			poster="/images/raaga_poster.png"
-			width="640" 
+			poster="/images/raaga_poster.webp"
+			width="640"
+			preload="none"
 			controls
 			class="mx-auto pb-8"
 			>

@@ -5,96 +5,113 @@
     // Gallery images from the /images/gallery directory
     const galleryImages = [
         {
-            src: "/images/gallery/BGS.JPG",
+            thumb: "/images/gallery/thumbs/BGS.webp",
+            src: "/images/gallery/BGS.webp",
             alt: "Performance at BGS",
             title: "Performance at BGS",
         },
         {
-            src: "/images/gallery/BVB.png",
+            thumb: "/images/gallery/thumbs/BVB.webp",
+            src: "/images/gallery/BVB.webp",
             alt: "Performance at BVB",
             title: "Performance at BVB",
         },
         {
-            src: "/images/gallery/CIMG0140.JPG",
+            thumb: "/images/gallery/thumbs/CIMG0140.webp",
+            src: "/images/gallery/CIMG0140.webp",
             alt: "Concert Performance",
             title: "Concert Performance",
         },
         {
-            src: "/images/gallery/CIMG0141.JPG",
+            thumb: "/images/gallery/thumbs/CIMG0141.webp",
+            src: "/images/gallery/CIMG0141.webp",
             alt: "Musical Performance",
             title: "Musical Performance",
         },
         {
-            src: "/images/gallery/CIMG0158.JPG",
+            thumb: "/images/gallery/thumbs/CIMG0158.webp",
+            src: "/images/gallery/CIMG0158.webp",
             alt: "Stage Performance",
             title: "Stage Performance",
         },
         {
-            src: "/images/gallery/CIMG0884.JPG",
+            thumb: "/images/gallery/thumbs/CIMG0884.webp",
+            src: "/images/gallery/CIMG0884.webp",
             alt: "Concert Stage",
             title: "Concert Stage",
         },
         {
-            src: "/images/gallery/CIMG0955.JPG",
+            thumb: "/images/gallery/thumbs/CIMG0955.webp",
+            src: "/images/gallery/CIMG0955.webp",
             alt: "Musical Event",
             title: "Musical Event",
         },
         {
-            src: "/images/gallery/CIMG1951.JPG",
+            thumb: "/images/gallery/thumbs/CIMG1951.webp",
+            src: "/images/gallery/CIMG1951.webp",
             alt: "Performance Moment",
             title: "Performance Moment",
         },
         {
-            src: "/images/gallery/CIMG1952.JPG",
+            thumb: "/images/gallery/thumbs/CIMG1952.webp",
+            src: "/images/gallery/CIMG1952.webp",
             alt: "Concert Performance",
             title: "Concert Performance",
         },
         {
-            src: "/images/gallery/CIMG2047.JPG",
+            thumb: "/images/gallery/thumbs/CIMG2047.webp",
+            src: "/images/gallery/CIMG2047.webp",
             alt: "Musical Performance",
             title: "Musical Performance",
         },
         {
-            src: "/images/gallery/CIMG2177.JPG",
+            thumb: "/images/gallery/thumbs/CIMG2177.webp",
+            src: "/images/gallery/CIMG2177.webp",
             alt: "Stage Performance",
             title: "Stage Performance",
         },
         {
-            src: "/images/gallery/concert_image.jpeg",
+            thumb: "/images/gallery/thumbs/concert_image.webp",
+            src: "/images/gallery/concert_image.webp",
             alt: "Concert Image",
             title: "Concert Image",
         },
         {
-            src: "/images/gallery/DSC02765.jpg",
+            thumb: "/images/gallery/thumbs/DSC02765.webp",
+            src: "/images/gallery/DSC02765.webp",
             alt: "Performance Photo",
             title: "Performance Photo",
         },
         {
-            src: "/images/gallery/IMG_1418.jpg",
+            thumb: "/images/gallery/thumbs/IMG_1418.webp",
+            src: "/images/gallery/IMG_1418.webp",
             alt: "Musical Event",
             title: "Musical Event",
         },
         {
-            src: "/images/gallery/IMG_1419.jpg",
+            thumb: "/images/gallery/thumbs/IMG_1419.webp",
+            src: "/images/gallery/IMG_1419.webp",
             alt: "Concert Performance",
             title: "Concert Performance",
         },
         {
-            src: "/images/gallery/IMG_1435.jpg",
+            thumb: "/images/gallery/thumbs/IMG_1435.webp",
+            src: "/images/gallery/IMG_1435.webp",
             alt: "Stage Performance",
             title: "Stage Performance",
         },
         {
-            src: "/images/gallery/NFS.JPG",
+            thumb: "/images/gallery/thumbs/NFS.webp",
+            src: "/images/gallery/NFS.webp",
             alt: "Performance at NFS",
             title: "Performance at NFS",
         },
     ];
 
-    let selectedImage = null;
+    let selectedImage: { thumb: string; src: string; alt: string; title: string } | null = null;
     let lightboxOpen = false;
 
-    function openLightbox(image: any) {
+    function openLightbox(image: { thumb: string; src: string; alt: string; title: string }) {
         selectedImage = image;
         lightboxOpen = true;
         document.body.style.overflow = "hidden";
@@ -131,10 +148,15 @@
 <!-- Hero Section -->
 <section class="relative overflow-hidden">
     <!-- Background Image -->
-    <div
-        class="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style="background-image: url('/images/AKF_0021.jpg'); background-position: center 35%;"
-    ></div>
+    <img
+        src="/images/AKF_0021.webp"
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover"
+        style="object-position: center 35%;"
+        fetchpriority="high"
+        decoding="async"
+    />
     <!-- Gradient Overlay -->
     <div
         class="absolute inset-0 bg-gradient-to-b from-maroon-600/20 via-maroon-700/90 via-maroon-900/80 to-maroon-900"
@@ -187,10 +209,13 @@
                 >
                     <div class="aspect-square relative overflow-hidden">
                         <img
-                            src={image.src}
+                            src={image.thumb}
                             alt={image.alt}
                             class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                             loading="lazy"
+                            decoding="async"
+                            width="640"
+                            height="640"
                         />
                         <!-- Overlay -->
                         <div
@@ -269,6 +294,7 @@
                 src={selectedImage.src}
                 alt={selectedImage.alt}
                 class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+                decoding="async"
             />
             <div
                 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 rounded-b-lg"

@@ -149,7 +149,7 @@ async function togglePlay() {
     {#if tracks.length > 0}
       <div class="track-info">
         <img
-          src={currentTrack.cover || "/images/default-cover.png"}
+          src={currentTrack.cover || "/images/default-cover.webp"}
           alt="Album Cover"
           class="cover-art"
         />
@@ -399,7 +399,7 @@ async function togglePlay() {
    <div class="mini-player">
     {#if tracks.length > 0}
       <img
-        src={currentTrack.cover || '/images/default-cover.png'}
+        src={currentTrack.cover || '/images/default-cover.webp'}
         alt="Album Cover"
         class="cover-art"
       />

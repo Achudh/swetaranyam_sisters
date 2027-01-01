@@ -51,6 +51,8 @@
 									src={performance.image}
 									alt={performance.title}
 									class="w-full h-full object-cover"
+									loading="lazy"
+									decoding="async"
 								/>
 							</div>
 						{/if}
