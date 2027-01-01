@@ -103,3 +103,6 @@ temp/
 
 # Vercel
 .vercel
+
+# Graphify generated knowledge graph
+graphify-out/

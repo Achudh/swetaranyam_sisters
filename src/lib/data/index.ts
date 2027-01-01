@@ -16,7 +16,7 @@ export const performances: Performance[] = [
 		locationUrl: 'https://maps.app.goo.gl/oaeK7P6TxJFtNroz6',
 		type: 'concert',
 		status: 'past',
-		image: '/images/ragasudha.PNG',
+		image: '/images/ragasudha.webp',
 		accompaniment: ['Violin by R.Raghul', 'Mridangam by B.Sivaraman', 'Kanjira by Sunil Kumar'],
 		tags: ['festival', 'international', 'lec-dem']
 	}
@@ -79,7 +79,7 @@ export const mediaItems: MediaItem[] = [
 		title: 'Press & Interviews',
 		type: 'video',
 		description: 'An interview with The Art Infinite',
-		thumbnail: '/images/interview_poster.jpg',
+		thumbnail: '/images/interview_poster.webp',
 		url: 'https://youtu.be/Oc_FZr5uiXc',
 		platform: 'Various',
 		releaseDate: '2021-12-02',

@@ -22,7 +22,7 @@
       title: "Preview",
       artist: "Swetaranyam Sisters",
       src: "/audio/Preview.wav",      // Corresponds to /static/audio/Preview.wav
-      cover: "/images/AKF_0021.jpg",  // Corresponds to /static/images/AKF_0021.jpg
+      cover: "/images/default-cover.webp",
     }
   ];
 </script>

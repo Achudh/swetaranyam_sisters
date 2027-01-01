@@ -152,7 +152,7 @@
         height: 100%;
         transform-origin: top center;
         transition: transform 4.5s cubic-bezier(0.65, 0, 0.35, 1);
-        background-image: url("/images/red-velvet-curtains.jpg");
+        background-image: url("/images/red-velvet-curtains.webp");
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
