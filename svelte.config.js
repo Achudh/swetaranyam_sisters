@@ -6,7 +6,6 @@ const config = {
   preprocess: vitePreprocess(),
   kit: {
     adapter: adapter({
-      runtime: 'nodejs22.x', // explicitly set Node 22 (adapter-vercel 4.x only auto-detects 18/20)
       split: true,
       regions: ['bom1'],
       envPrefixes: ['PUBLIC_']
