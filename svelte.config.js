@@ -6,13 +6,12 @@ const config = {
   preprocess: vitePreprocess(),
   kit: {
     adapter: adapter({
-      split: true,
+      split: false,
       regions: ['bom1'],
       envPrefixes: ['PUBLIC_']
     }),
     prerender: {
-      handleHttpError: 'warn',
-      entries: ['*']
+      handleHttpError: 'warn'
     }
   }
 };

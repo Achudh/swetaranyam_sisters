@@ -1,7 +1,20 @@
 /// <reference types="@sveltejs/kit" />
-/// <reference types="@sveltejs/adapter-auto" />
 /// <reference types="vite/client" />
 
-// This file enables ambient module typings like `$env/*` for TypeScript.
+declare global {
+	namespace App {
+		interface AdminSessionUser {
+			uid: string;
+			email: string;
+			name: string;
+			picture: string;
+			isBootstrap: boolean;
+		}
 
+		interface Locals {
+			user: AdminSessionUser | null;
+		}
+	}
+}
 
+export {};

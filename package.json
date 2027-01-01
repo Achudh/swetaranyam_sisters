@@ -34,7 +34,9 @@
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",
+    "@vercel/blob": "^3.0.1",
     "firebase": "^12.19.0",
+    "firebase-admin": "^14.7.0",
     "lucide-svelte": "^0.544.0"
   }
 }

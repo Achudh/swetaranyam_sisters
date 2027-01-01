@@ -202,3 +202,93 @@ export interface SiteConfig {
 		twitter?: string;
 	};
 }
+
+// CMS & Admin types
+export interface GalleryImage {
+	id: string;
+	thumb: string;
+	src: string;
+	alt: string;
+	title: string;
+	order: number;
+}
+
+export interface HeroSlide {
+	id: string;
+	src: string;
+	alt: string;
+	order: number;
+}
+
+export interface AboutTimelineItem {
+	title: string;
+	body: string;
+}
+
+export interface AboutHighlightItem {
+	text: string;
+}
+
+export interface AboutContent {
+	heroTitle: string;
+	heroSubtitle: string;
+	heroImage: string;
+	trainingTitle: string;
+	trainingItems: AboutTimelineItem[];
+	rareTitle: string;
+	rareItems: AboutHighlightItem[];
+	experienceTitle: string;
+	experienceSubtitle: string;
+	nationalTitle: string;
+	nationalIntro: string;
+	nationalVenues: string;
+	internationalTitle: string;
+	internationalBody: string;
+	academicTitle: string;
+	academicItems: AboutTimelineItem[];
+	teachingCardTitle: string;
+	teachingCardBody: string;
+	researchTitle: string;
+	researchSubtitle: string;
+	ragaCardTitle: string;
+	ragaCardBody: string;
+	composerCardTitle: string;
+	composerCardBody: string;
+	ctaTitle: string;
+	ctaBody: string;
+}
+
+export type ContactStatus = 'new' | 'read' | 'replied' | 'archived';
+
+export interface ContactSubmission {
+	id: string;
+	name: string;
+	email: string;
+	organization: string;
+	phone: string;
+	message: string;
+	status: ContactStatus;
+	notes: string;
+	createdAt: string;
+	updatedAt?: string;
+}
+
+export interface AdminUserRecord {
+	email: string;
+	addedBy: string;
+	addedAt: string;
+	active: boolean;
+	isBootstrap?: boolean;
+}
+
+export interface AnalyticsDay {
+	date: string;
+	pageviews: number;
+	musicPlays: number;
+	videoPlays: number;
+	contactSubmits: number;
+	paths: Record<string, number>;
+	referrers: Record<string, number>;
+	tracks: Record<string, number>;
+}
+

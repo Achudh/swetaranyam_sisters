@@ -1,6 +1,7 @@
 <script lang="ts">
     import type { Track } from '$lib/types';
     import { tick } from 'svelte';
+    import { trackEvent } from '$lib/client/analytics';
   
     // --- PROPS ---
     export let tracks: Track[] = [];
@@ -30,6 +31,7 @@
         try {
           await audio.play();
           playing = true;
+          trackEvent('music_play', { label: tracks[index].title });
         } catch (error) {
           console.error("Playback was prevented.", error);
           playing = false; // Update the UI if autoplay is blocked
